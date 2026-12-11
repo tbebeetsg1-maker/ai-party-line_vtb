@@ -34,7 +34,7 @@ Human build time only. AI work is tracked as API calls, tokens and cost, never h
 **Decisions locked**
 - "Both of you weigh in" = take turns: Claude answers, then JGV2 responds having seen it.
 - Persona prompts approved for JGV2 (warm, practical, a little sassy) and Claude (careful, serious robot energy).
-- Turn limit of 3 and cheapest-tier models proposed, pending final confirmation.
+- Turn limit of 3 and cheapest-tier development models approved by JGV2.
 - Court Reporter icon: 🖋️📜.
 
 **Built**
