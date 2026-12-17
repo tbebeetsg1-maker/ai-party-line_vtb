@@ -13,6 +13,7 @@ Human build time only. AI work is tracked as API calls, tokens and cost, never h
 | 2026-12-08 | 0h 07m | 0h 07m | $0.00 | $0.00 |
 | 2026-12-09 | 0h 25m | 0h 32m | $0.00 | $0.00 |
 | 2026-12-11 | 1h 00m | 1h 32m | $0.00 | $0.00 |
+| 2026-12-17 | 1h 21m | 2h 53m | $0.00 | $0.00 |
 
 💰 Experiment budget: $0.00 of $5.00 spent
 
@@ -50,3 +51,27 @@ Human build time only. AI work is tracked as API calls, tokens and cost, never h
 - Multi-part emojis like 👩🏻‍💻 display as separate pieces in PowerShell but are stored correctly in UTF-8.
 
 **Next:** finish the schema (`routing_events`, `api_calls`, `model_prices`), then the $0 mock provider.
+
+
+## Day 4 — 2026-12-17 · Phase 1: the line rings 📞
+
+**Built**
+- Finished the schema: `routing_events` (turn-limit backstop `hop_number BETWEEN 1 AND 3`), `model_prices` with effective dates, append-only `api_calls` money trail, `api_call_context`, and `v_spend_total` / `v_cost_by_model` views.
+- `partyline/` package: `providers.py` ($0 mock with a shared `send()` adapter shape), `router.py` (@mentions, take turns, AI review requests, turn limit 3), `line.py` (router + mock + Court Reporter, visible routing, budget check before every call).
+- Flask web UI v1 (`app.py` + `templates/index.html`), bound to 127.0.0.1 only, Jinja auto-escapes AI output.
+
+**Tested**
+- `db/test_oath.py`: 7/7 rule violations blocked (rewrite, delete, stranger, 4th AI turn, cost edit, cost delete, negative cost).
+- Router self-test: 10/10. Line dress rehearsal: visible routing, JGV2 received Claude's reply, 3 calls at $0.00.
+- First live round in the browser: "@both hello from the real web page!" ✅
+
+**Lessons learned**
+- "incomplete input" from SQLite was an unsaved file. Python reads the disk, not the screen. Save All = Ctrl+K, S.
+- New files land inside whichever folder is selected. Check the Explorer before running.
+- Later speakers read more of the conversation, so each turn costs more tokens. That's why the context manager and turn limit exist.
+
+**Decisions**
+- Kawaii seasonal design system: permanent phone/kawaii identity + a swappable monthly theme layer.
+- Runtime AIs renamed: 🦊 JGV3 and 🤖 Claudio (same personas and roles).
+
+**Next:** rename to JGV3 + Claudio, then the kawaii seasonal design system v1.

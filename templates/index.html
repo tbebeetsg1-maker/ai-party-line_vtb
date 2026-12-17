@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>📞💚 AI Party Line</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+  :root {
+    --bg: #0d1f17; --card: #142a1e; --card2: #1b3727; --line: #2c4d39;
+    --ink: #f6efe6; --muted: #c9bcae; --phone: #4fbf7f; --phone-dark: #1f6b43;
+    --gold: #f2c14e; --berry: #e0414f;
+    --tabitha: #3a2450; --claude: #17324a; --jgv2: #4a2a12;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg) radial-gradient(#16301f 2.5px, transparent 2.6px) 0 0 / 26px 26px;
+    color: var(--ink); font: 16px/1.5 "Nunito", "Segoe UI", sans-serif;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; min-height: 100vh; }
+
+  /* Header: the green phone + who's on the line */
+  header {
+    display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-radius: 24px;
+    background: linear-gradient(135deg, #14402a, #1d5a3a); border: 3px solid var(--line); box-shadow: 0 5px 0 var(--line);
+  }
+  header .phone { font-size: 44px; line-height: 1; }
+  header h1 { margin: 0; font: 700 clamp(24px, 4vw, 34px)/1.1 "Fredoka", sans-serif; }
+  header h1 b { color: var(--phone); }
+  .crew { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .pill { background: rgba(0,0,0,.28); border: 2px solid rgba(255,255,255,.15); border-radius: 999px; padding: 1px 10px; font-size: 13px; font-weight: 700; }
+  .pill .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--phone); margin-right: 5px; }
+
+  /* Budget meter */
+  .budget { background: var(--card); border: 3px solid var(--line); border-radius: 18px; padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; }
+  .budget b { font-family: ui-monospace, Consolas, monospace; }
+  .bar { flex: 1 1 200px; height: 10px; border-radius: 99px; background: rgba(255,255,255,.1); overflow: hidden; }
+  .bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--phone), var(--gold)); }
+  .bar.warn i { background: var(--gold); } .bar.over i { background: var(--berry); }
+
+  /* The transcript */
+  .transcript { flex: 1; background: var(--card); border: 3px solid var(--line); border-radius: 22px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .reporter { font-size: 13px; color: var(--muted); font-weight: 700; text-align: center; padding-bottom: 6px; border-bottom: 3px dotted var(--line); }
+  .msg { display: flex; gap: 10px; align-items: flex-end; max-width: 88%; }
+  .msg .avatar { font-size: 26px; line-height: 1; flex: none; }
+  .bubble { border-radius: 18px; padding: 8px 14px; border: 2px solid rgba(255,255,255,.08); }
+  .bubble .who { font-size: 12px; font-weight: 800; color: var(--muted); }
+  .bubble .text { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .bubble .time { font-size: 11px; color: var(--muted); text-align: right; }
+  .msg.Tabitha { align-self: flex-end; flex-direction: row-reverse; }
+  .msg.Tabitha .bubble { background: var(--tabitha); border-bottom-right-radius: 4px; }
+  .msg.Claude .bubble { background: var(--claude); border-bottom-left-radius: 4px; }
+  .msg.JGV2 .bubble { background: var(--jgv2); border-bottom-left-radius: 4px; }
+  .system { align-self: center; font-size: 13px; font-weight: 700; color: var(--phone); background: rgba(79,191,127,.1); border: 2px dashed var(--phone-dark); border-radius: 999px; padding: 3px 14px; text-align: center; }
+  .system.error { color: #ff8a8f; border-color: #8f1e28; background: rgba(224,65,79,.1); }
+  .empty { text-align: center; color: var(--muted); padding: 30px 10px; }
+  .empty .big { font-size: 48px; }
+
+  /* Send box */
+  form { display: flex; gap: 10px; background: var(--card); border: 3px solid var(--line); border-radius: 22px; padding: 10px; box-shadow: 0 5px 0 var(--line); }
+  textarea { flex: 1; min-height: 52px; resize: vertical; font: inherit; color: var(--ink); background: var(--card2); border: 2px solid var(--line); border-radius: 14px; padding: 10px 12px; }
+  textarea:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  button { font: 800 16px "Nunito", sans-serif; background: var(--phone); color: #06220f; border: 0; border-radius: 999px; padding: 0 22px; min-height: 48px; cursor: pointer; box-shadow: 0 4px 0 var(--phone-dark); }
+  button:active { transform: translateY(2px); }
+  .hint { font-size: 13px; color: var(--muted); text-align: center; margin: -4px 0 0; }
+  @media (max-width: 560px) { form { flex-direction: column; } .msg { max-width: 100%; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="phone" aria-hidden="true">📞</div>
+    <div>
+      <h1><b>AI Party Line</b> 💚</h1>
+      <div class="crew">
+        <span class="pill"><span class="dot"></span>👩🏻‍💻 Tabitha</span>
+        <span class="pill"><span class="dot"></span>🦊 JGV2 (mock)</span>
+        <span class="pill"><span class="dot"></span>🤖 Claude (mock)</span>
+      </div>
+    </div>
+  </header>
+
+  {% set pct = (spent / 5.00 * 100) if spent < 5 else 100 %}
+  <div class="budget">
+    <span>💰 <b>${{ "%.2f"|format(spent) }}</b> of <b>$5.00</b> · {{ calls }} AI calls</span>
+    <div class="bar {{ 'over' if spent >= 5 else 'warn' if spent >= 4 else '' }}"><i style="width: {{ pct }}%"></i></div>
+  </div>
+
+  <section class="transcript" aria-label="Transcript">
+    <div class="reporter">🖋️📜 Court Reporter is recording. Nothing said here is ever erased.</div>
+    {% for m in messages %}
+      {% if m.kind == 'system' %}
+        <div class="system {{ 'error' if m.message_type == 'error' else '' }}">{{ m.content }}</div>
+      {% else %}
+        <div class="msg {{ m.name }}">
+          <div class="avatar" aria-hidden="true">{{ m.emoji }}</div>
+          <div class="bubble">
+            <div class="who">{{ m.name }}{% if m.message_type == 'correction' %} · ✏️ correction{% endif %}</div>
+            <div class="text">{{ m.content }}</div>
+            <div class="time">{{ m.created_at_utc[11:16] }} UTC</div>
+          </div>
+        </div>
+      {% endif %}
+    {% else %}
+      <div class="empty"><div class="big">☎️</div>The line is quiet. Say hi to <b>@Claude</b>, <b>@JGV2</b>, or <b>@both</b>!</div>
+    {% endfor %}
+  </section>
+
+  <form method="post" action="/send">
+    <textarea name="text" placeholder="@both what should we build first?" required></textarea>
+    <button type="submit">📞 Send</button>
+  </form>
+  <p class="hint">Tag <b>@Claude</b>, <b>@JGV2</b> or <b>@both</b>. No tag = nobody gets called (and nothing gets spent).</p>
+</div>
+</body>
+</html>
